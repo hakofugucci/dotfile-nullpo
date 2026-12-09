@@ -13,12 +13,40 @@
     let
       system = "aarch64-darwin";
       pkgs = nixpkgs.legacyPackages.${system};
-    in {
-      homeConfigurations.rta = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [ ./home.nix ];
+
+      nullpo = pkgs.writeShellApplication {
+        name = "nullpo";
+        runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+        text = ''
+          echo "start"
+          java --version
+          readlink -f $(which java)
+          echo 'class N{static String s;public static void main(String[] a){s.length();}}' > N.java
+          echo "done"
+        '';
       };
-  packages.${system}.default =
-    self.homeConfigurations.rta.activationPackage;
+
+
+      
+    in {
+      packages.${system}.default = nullpo;
+
+
+      homeConfigurations."ga" =
+        home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          modules = [{
+              home.username = "ga";
+              home.homeDirectory = "/Users/ga";
+              home.stateVersion = "24.11";
+              home.packages = [ pkgs.jdk21 nullpo ];
+              
+              programs.zsh = {
+                enable = true;
+                shellAliases.ga = "cat ${./nullpo.aa}";
+              };
+            }];
+
+        };
     };
 }
