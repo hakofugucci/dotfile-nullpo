@@ -43,7 +43,7 @@
               
               programs.zsh = {
                 enable = true;
-                shellAliases.admin = "cat ${./nullpo.aa}";
+                shellAliases.ga = "cat ${./nullpo.aa}";
               };
             }];
 
