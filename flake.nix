@@ -32,12 +32,12 @@
       packages.${system}.default = nullpo;
 
 
-      homeConfigurations."ga" =
+      homeConfigurations."admin" =
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [{
-              home.username = "ga";
-              home.homeDirectory = "/Users/ga";
+              home.username = "admin";
+              home.homeDirectory = "/Users/admin";
               home.stateVersion = "24.11";
               home.packages = [ pkgs.jdk21 nullpo ];
               
