@@ -25,6 +25,13 @@
           echo "done"
         '';
       };
+      ga = pkgs.writeShellApplication {
+        name = "ga";
+        runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+        text = ''
+          cat ${./nullpo.aa}
+        '';
+      };
 
 
       
@@ -40,11 +47,6 @@
               home.homeDirectory = "/Users/admin";
               home.stateVersion = "24.11";
               home.packages = [ pkgs.jdk21 nullpo ];
-              
-              programs.zsh = {
-                enable = true;
-                shellAliases.ga = "cat ${./nullpo.aa}";
-              };
             }];
 
         };
