@@ -20,7 +20,7 @@
         text = ''
           echo "start"
           java --version
-          readlink -f $(which java)
+          readlink -f $(command -v java)
           echo 'class N{static String s;public static void main(String[] a){s.length();}}' > N.java
           echo "done"
         '';
