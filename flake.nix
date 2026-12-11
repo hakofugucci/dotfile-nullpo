@@ -25,9 +25,10 @@
           echo "done"
         '';
       };
+
       ga = pkgs.writeShellApplication {
         name = "ga";
-        runtimeInputs = [ pkgs.coreutils pkgs.jq ];
+        runtimeInputs = [ pkgs.coreutils ];
         text = ''
           cat ${./nullpo.aa}
         '';
@@ -46,7 +47,7 @@
               home.username = "admin";
               home.homeDirectory = "/Users/admin";
               home.stateVersion = "24.11";
-              home.packages = [ pkgs.jdk21 nullpo ];
+              home.packages = [ pkgs.jdk21 nullpo ga];
             }];
 
         };
